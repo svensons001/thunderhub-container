@@ -1,0 +1,25 @@
+services:
+  thunderhub:
+    image: apotdevin/thunderhub:latest
+    container_name: thunderhub
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DB_TYPE: sqlite
+      DB_SQLITE_PATH: /data/thunderhub.db
+      NODE_EXTRA_CA_CERTS: /lnd/tls.cert
+    ports:
+      - "${THUNDERHUB_BIND:-127.0.0.1}:${THUNDERHUB_PORT:-3000}:3000"
+    volumes:
+      - ./data:/data
+      - ./lnd-certs:/lnd:ro
+    networks:
+      - lightning
+
+networks:
+  lightning:
+    external: true
+    name: ${LIGHTNING_DOCKER_NETWORK:-lightning}
