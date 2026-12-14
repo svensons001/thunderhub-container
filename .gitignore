@@ -1,0 +1,7 @@
+.env
+data/
+lnd-certs/*
+!lnd-certs/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
